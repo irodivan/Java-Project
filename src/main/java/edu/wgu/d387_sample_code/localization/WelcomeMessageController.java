@@ -1,9 +1,7 @@
 package edu.wgu.d387_sample_code.localization;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.http.HttpStatus;
 
 import java.util.Locale;
 
@@ -12,20 +10,18 @@ import java.util.Locale;
 public class WelcomeMessageController {
 
     @Autowired
-    private WelcomeMessage displayMessage; // Autowire the DisplayMessage class
+    private WelcomeMessage displayMessage;
 
 
     @GetMapping("/welcome-Eng")
-    public String getWelcomeMessageUS(Locale locale) {
+    public String getWelcomeMessageEng(Locale locale) {
         locale = Locale.US;
-        String welcomeMessage = displayMessage.getWelcomeMessage(locale);
-        return welcomeMessage;
+        return displayMessage.getWelcomeMessage(locale);
     }
 
     @GetMapping("/welcome-Fr")
     public String getWelcomeMessageFr(Locale locale) {
         locale = Locale.CANADA_FRENCH;
-        String welcomeMessage = displayMessage.getWelcomeMessage(locale);
-        return welcomeMessage;
+        return displayMessage.getWelcomeMessage(locale);
     }
 }

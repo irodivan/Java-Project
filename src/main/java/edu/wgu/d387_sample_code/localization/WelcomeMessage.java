@@ -11,6 +11,6 @@ public class WelcomeMessage{
 
         public String getWelcomeMessage(Locale locale) {
             ResourceBundle resourceBundle = ResourceBundle.getBundle("welcome", locale);
-            return resourceBundle.getString("welcome");
+            return resourceBundle.getString("welcomeMessage");
         }
 }

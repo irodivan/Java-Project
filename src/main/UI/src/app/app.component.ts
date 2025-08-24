@@ -28,8 +28,8 @@ export class AppComponent implements OnInit{
   request!:ReserveRoomRequest;
   currentCheckInVal!:string;
   currentCheckOutVal!:string;
-  welcomeMessageEng : string = "";
-  welcomeMessageFr : string = "";
+  welcomeMessageEng : string = "Welcome to the one and only, Landon Hotel!";
+  welcomeMessageFr : string = "Bienvenue au seul et unique hôtel Landon!";
   timeZones : string = "";
 
 
