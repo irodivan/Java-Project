@@ -28,21 +28,23 @@ export class AppComponent implements OnInit{
   request!:ReserveRoomRequest;
   currentCheckInVal!:string;
   currentCheckOutVal!:string;
-  welcomeMessageEng : string = "Welcome to the one and only, Landon Hotel!";
-  welcomeMessageFr : string = "Bienvenue au seul et unique hôtel Landon!";
+  welcomeMessageEng : string = "";
+  welcomeMessageFr : string = "";
+  timeZones : string = "";
 
 
     ngOnInit(){
 
 
-      this.getWelcomeMessageEng();
-      this.getWelcomeMessageFr();
+
       this.roomsearch= new FormGroup({
         checkin: new FormControl(' '),
         checkout: new FormControl(' ')
       });
-
- //     this.rooms=ROOMS;
+      this.getWelcomeMessageEng();
+      this.getWelcomeMessageFr();
+      this.getTimeZones();
+      //     this.rooms=ROOMS;
 
 
     const roomsearchValueChanges$ = this.roomsearch.valueChanges;
@@ -93,6 +95,7 @@ export class AppComponent implements OnInit{
        return this.httpClient.get(this.baseURL + '/room/reservation/v1?checkin='+ this.currentCheckInVal + '&checkout='+this.currentCheckOutVal, {responseType: 'json'});
     }
 
+  //methods to pull info from backend
 
   getWelcomeMessageFr() {
 
@@ -104,6 +107,12 @@ export class AppComponent implements OnInit{
   getWelcomeMessageEng() {
     this.httpClient.get<string>('http://localhost:8080/api/welcome-Eng').subscribe(
       (message : string) => {this.welcomeMessageEng = message}
+    );
+
+  }
+  getTimeZones(){
+    this.httpClient.get('http://localhost:8080/api/TimeZone', {responseType: 'text'}).subscribe(
+      (message : string) => {this.timeZones = message}
     );
 
   }
